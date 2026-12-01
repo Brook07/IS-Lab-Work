@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2: Rail Fence Cipher</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="rail-fence.js" defer></script>
+</head>
+<body>
+  <main class="page-shell lab-page">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">&#8592;</span> Back to Home</a>
+    <section class="lab-intro">
+      <p class="eyebrow">Laboratory Exercise 2</p>
+      <h1>Rail Fence Cipher — 2 Rails</h1>
+      <p>This exercise encrypts and decrypts text by placing alternating characters on two rails. Spaces and punctuation remain part of the message.</p>
+    </section>
+
+    <section class="report-notes" aria-label="Lab report">
+      <article class="report-note">
+        <h2>Objective</h2>
+        <p>Implement the two-rail transposition cipher and show how character positions are distributed across the rails before they are joined or interleaved.</p>
+      </article>
+      <article class="report-note">
+        <h2>Theory</h2>
+        <p>Characters at even positions go on Rail 1 and characters at odd positions go on Rail 2. Encryption joins Rail 1 followed by Rail 2. Decryption splits the ciphertext at the midpoint and alternates characters from each half.</p>
+        <p><strong>Example:</strong> HELLO WORLD! becomes HLOWRDEL OL! when the two rails are read in sequence.</p>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <span class="step-badge">01</span>
+          <h2 id="controls-title">Input</h2>
+        </div>
+        <label class="field" for="message">
+          <span class="field-label">Plaintext or ciphertext</span>
+          <textarea id="message" rows="5" placeholder="Enter text"></textarea>
+          <span class="field-hint">Whitespace and punctuation are retained.</span>
+        </label>
+        <div class="button-row">
+          <button class="button button-primary" id="encrypt" type="button">Encrypt</button>
+          <button class="button button-secondary" id="decrypt" type="button">Decrypt</button>
+          <button class="button button-secondary" id="clear" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-title" aria-live="polite">
+        <div class="panel-heading">
+          <span class="step-badge">02</span>
+          <h2 id="results-title">Results</h2>
+        </div>
+        <div class="results">
+          <div class="result-block">
+            <p class="result-label">Input message</p>
+            <pre class="mono-output" id="input-display">Your input will appear here.</pre>
+          </div>
+          <div class="result-block">
+            <p class="result-label">Two-rail arrangement</p>
+            <div class="rail-grid" id="rail-grid" aria-label="Two-rail character arrangement">
+              <span class="rail-label">Index</span><div class="rail-cells" id="rail-indexes"><span class="empty-state">Positions will appear here.</span></div>
+              <span class="rail-label">Rail 1</span><div class="rail-cells" id="rail-top"><span class="empty-state">Characters will appear here.</span></div>
+              <span class="rail-label">Rail 2</span><div class="rail-cells" id="rail-bottom"></div>
+            </div>
+            <p class="notice">Even positions are placed on Rail 1; odd positions are placed on Rail 2.</p>
+          </div>
+          <div class="result-block">
+            <p class="result-label" id="steps-label">Cipher steps</p>
+            <pre class="mono-output" id="steps-output">The row contents and operation will be shown here.</pre>
+          </div>
+          <div class="result-block">
+            <div class="output-heading">
+              <p class="result-label" id="output-label">Output</p>
+              <button class="button button-secondary copy-button" id="copy" type="button">Copy output</button>
+            </div>
+            <pre class="mono-output final-output" id="output">—</pre>
+            <p class="notice" id="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

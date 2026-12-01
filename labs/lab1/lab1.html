@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1: Caesar Cipher</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="caesar.js" defer></script>
+</head>
+<body>
+  <main class="page-shell lab-page">
+    <a class="back-link" href="../../index.html"><span aria-hidden="true">&#8592;</span> Back to Home</a>
+    <section class="lab-intro">
+      <p class="eyebrow">Laboratory Exercise 1</p>
+      <h1>Caesar Cipher — Bitwise Implementation</h1>
+      <p>This exercise shifts alphabetic characters by an integer key. Letter case is preserved, while whitespace, numbers, and punctuation pass through unchanged.</p>
+    </section>
+
+    <section class="report-notes" aria-label="Lab report">
+      <article class="report-note">
+        <h2>Objective</h2>
+        <p>Implement Caesar Cipher encryption and decryption with a configurable key. Display each letter's alphabet value before and after the shift so the transformation can be followed character by character.</p>
+      </article>
+      <article class="report-note">
+        <h2>Theory</h2>
+        <p>The bitwise AND operation <code>charCodeAt() &amp; 31</code> maps an ASCII letter to 1-26. Subtract one to get its 0-25 alphabet index, apply the shift, then wrap within the alphabet using modulo 26.</p>
+        <p><strong>Encrypt:</strong> (letter index + key) mod 26. <strong>Decrypt:</strong> (letter index - key) mod 26.</p>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <span class="step-badge">01</span>
+          <h2 id="controls-title">Input</h2>
+        </div>
+        <label class="field" for="message">
+          <span class="field-label">Plaintext or ciphertext</span>
+          <textarea id="message" rows="5" placeholder="Enter a message"></textarea>
+          <span class="field-hint">Spaces, numbers, and punctuation are unchanged.</span>
+        </label>
+        <label class="field" for="key">
+          <span class="field-label">Integer shift key</span>
+          <input id="key" type="number" step="1" value="3">
+          <span class="field-hint">Positive and negative whole numbers are supported.</span>
+        </label>
+        <div class="button-row">
+          <button class="button button-primary" id="encrypt" type="button">Encrypt</button>
+          <button class="button button-secondary" id="decrypt" type="button">Decrypt</button>
+          <button class="button button-secondary" id="clear" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-title" aria-live="polite">
+        <div class="panel-heading">
+          <span class="step-badge">02</span>
+          <h2 id="results-title">Results</h2>
+        </div>
+        <div class="results">
+          <div class="result-block">
+            <p class="result-label">Input</p>
+            <pre class="mono-output" id="input-display">Your input will appear here.</pre>
+          </div>
+          <div class="result-block">
+            <p class="result-label">Character shift steps</p>
+            <div class="table-wrap">
+              <table class="ascii-table">
+                <thead><tr><th>Input</th><th>Letter index</th><th>Shifted index</th><th>Result</th></tr></thead>
+                <tbody id="shift-rows"><tr><td colspan="4" class="empty-state">Run the cipher to see each character's values.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="result-block">
+            <div class="output-heading">
+              <p class="result-label" id="output-label">Output</p>
+              <button class="button button-secondary copy-button" id="copy" type="button">Copy output</button>
+            </div>
+            <pre class="mono-output final-output" id="output">—</pre>
+            <p class="notice" id="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
